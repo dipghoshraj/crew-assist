@@ -22,8 +22,6 @@ go.work
 # Build directories
 /bin/
 /obj/
-/pkg/
-
 # Local environment files
 .env
 .envrc
