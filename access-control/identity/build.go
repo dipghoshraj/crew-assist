@@ -2,7 +2,7 @@ package identity
 
 func (i *Identity) Create(policy string) error {
 	i.ID = generateUniqueID() // Assume this function generates a unique ID
-	i.policy = policy
+	i.Policy = policy
 	return nil
 }
 
