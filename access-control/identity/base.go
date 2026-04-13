@@ -4,7 +4,7 @@ import (
 	"github.com/google/uuid"
 )
 
-type Identity struct {
+type AgentIdentity struct {
 	ID        string   `json:"id"`
 	AgentName string   `json:"agentname,omitempty"`
 	Role      string   `json:"role,omitempty"`
@@ -17,9 +17,9 @@ type Metadata struct {
 	Region string `json:"region,omitempty"`
 }
 
-func NewIdentity(policyId string, agentName string, role string, metaData Metadata) *Identity {
+func NewAgentIdentity(policyId string, agentName string, role string, metaData Metadata) *AgentIdentity {
 	id := uuid.New().String()
-	return &Identity{
+	return &AgentIdentity{
 		ID:        id,
 		PolicyID:  policyId,
 		AgentName: agentName,
