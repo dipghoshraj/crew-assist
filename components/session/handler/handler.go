@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 
+	"github.com/dipghoshraj/crew-assist/migration/repository/mongodb"
 	"github.com/dipghoshraj/crew-assist/session/pkg"
 )
 
@@ -22,7 +23,8 @@ type Event struct {
 	Payload json.RawMessage `json:"payload"`
 }
 
-func HandleEvent(ctx context.Context, key, value []byte) error {
+// HandleEvent routes an incoming Kafka message to the correct pkg handler.
+func HandleEvent(ctx context.Context, key, value []byte, db *mongodb.MongoDBClient) error {
 	var event Event
 	if err := json.Unmarshal(value, &event); err != nil {
 		return fmt.Errorf("failed to unmarshal event: %w", err)
@@ -32,10 +34,10 @@ func HandleEvent(ctx context.Context, key, value []byte) error {
 
 	switch event.Type {
 	case EventCreateSession:
-		return pkg.HandleCreateSession(ctx, event.Payload)
+		return pkg.HandleCreateSession(ctx, event.Payload, db)
 
 	case EventDeleteSession:
-		return pkg.HandleDeleteSession(ctx, event.Payload)
+		return pkg.HandleDeleteSession(ctx, event.Payload, db)
 
 	default:
 		log.Printf("Unknown event type %q — skipping", event.Type)
